@@ -1,0 +1,45 @@
+[project]
+name = "paradox-escrow"
+version = "1.0.0rc1"
+description = "PARADOX research node and typed Python client"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.15,<2",
+    "cryptography>=45",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "pydantic>=2.11,<3",
+    "sqlalchemy>=2.0,<2.2",
+    "uvicorn>=0.34,<1",
+    "websockets>=14,<17",
+]
+
+[build-system]
+requires = ["uv_build==0.9.2"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "backend"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "hypothesis>=6.130,<7", "ruff>=0.11,<1", "mypy>=1.15,<3"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]

@@ -1,0 +1,45 @@
+name: PARADOX checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.2"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20.0"
+      - run: uv sync --locked --python 3.13
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked ruff check .
+      - run: uv run --locked mypy backend simulator benchmarks controller integration research scripts tests
+      - run: uv run --locked pytest -q
+      - run: uv run --locked python -m scripts.demo
+      - run: uv run --locked python -m scripts.release --out release
+      - name: Installed wheel
+        run: |
+          uv sync --locked --no-install-project
+          uv pip install --no-deps release/*.whl
+          .venv/bin/python -I scripts/wheel_smoke.py
+      - name: Browser checks
+        working-directory: frontend
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - name: Docker recovery
+        run: |
+          docker build -t paradox-escrow:lab .
+          uv run --locked python -m integration

@@ -1,0 +1,87 @@
+{
+  "seed": 707,
+  "grants": {
+    "A": 1,
+    "B": 6,
+    "C": 1
+  },
+  "adaptive": {
+    "policy": "pard",
+    "alpha_percent": 50,
+    "max_age": 8
+  },
+  "priorities": {
+    "C": 3
+  },
+  "buffers": {
+    "B": 1
+  },
+  "actions": [
+    {
+      "at": 0,
+      "op": "advertise"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "A",
+      "key": "first"
+    },
+    {
+      "at": 2,
+      "op": "reserve",
+      "node": "A",
+      "key": "burst",
+      "amount": 4
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "C",
+      "key": "first"
+    },
+    {
+      "at": 2,
+      "op": "reserve",
+      "node": "C",
+      "key": "burst",
+      "amount": 3
+    },
+    {
+      "at": 3,
+      "op": "advertise"
+    },
+    {
+      "at": 5,
+      "op": "rebalance",
+      "node": "B",
+      "key": "d1"
+    },
+    {
+      "at": 6,
+      "op": "round"
+    },
+    {
+      "at": 10,
+      "op": "reserve",
+      "node": "C",
+      "key": "new",
+      "amount": 3
+    },
+    {
+      "at": 10,
+      "op": "reserve",
+      "node": "A",
+      "key": "new",
+      "amount": 2
+    },
+    {
+      "at": 11,
+      "op": "round"
+    },
+    {
+      "at": 17,
+      "op": "round"
+    }
+  ]
+}

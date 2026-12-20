@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 290" width="1120" height="290" role="img" aria-labelledby="title desc">
+<title id="title">PARADOX · distributed systems lab</title>
+<desc id="desc">B sends the same one-unit transfer to A twice. A credits one unit. Both receipts are lost.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#080f1e"/><stop offset="1" stop-color="#132745"/></linearGradient>
+ <linearGradient id="mark"><stop stop-color="#47e1ef"/><stop offset="1" stop-color="#bfaaff"/></linearGradient>
+ <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#75a8d2" opacity=".24"/></pattern>
+ <g id="node"><circle r="48" fill="#55e7ed" opacity=".08"/><circle r="37" stroke="#61eaf1" stroke-width="2" fill="#112840"/><circle cx="26" cy="-26" r="6" fill="#5fefb4" stroke="#112840" stroke-width="3"/></g>
+</defs>
+<style>
+ text{font-family:Arial,Helvetica,sans-serif;fill:#eff7ff}
+ .mono{font-family:monospace;font-size:15px;letter-spacing:2px;fill:#94b3d4}
+ .packet{fill:#60edf7}
+ @media(prefers-reduced-motion:no-preference){
+ .packet{animation:send 5s infinite ease-in-out}
+ .again{animation-delay:.65s}
+ .ack{animation:drop 5s infinite ease-in-out}
+ @keyframes send{0%,6%{opacity:0;transform:translateX(-120px)}10%,40%{opacity:1}47%,100%{opacity:0;transform:translateX(120px)}}
+ @keyframes drop{0%,50%{opacity:0;transform:translateX(120px)}56%,80%{opacity:1}86%,100%{opacity:0;transform:translateX(0)}}
+ }
+</style>
+<rect width="1120" height="290" rx="22" fill="url(#bg)"/>
+<rect x="550" width="570" height="290" rx="22" fill="url(#dots)"/>
+<path d="M49 76 69 41 89 76H71L65 66M60 79 70 62 76 72" stroke="url(#mark)" stroke-width="5" fill="none"/>
+<text x="110" y="66" class="mono">DISTRIBUTED SYSTEMS LAB</text>
+<text x="42" y="164" font-size="84" font-weight="bold" letter-spacing="4">PARADOX</text>
+<text x="49" y="223" font-size="24" style="fill:#b6cae5">Who can spend the last seat?</text>
+<g text-anchor="middle">
+<text x="850" y="58" class="mono">SAME CERTIFICATE × 2</text>
+<path d="M692 118H1007M692 136H1007" stroke="#45cada" stroke-width="2"/>
+<path d="m984 111 12 7-12 7m0 4 12 7-12 7" fill="none" stroke="#45cada" stroke-width="2"/>
+<circle cx="850" cy="118" r="6" class="packet"/><circle cx="850" cy="136" r="6" class="packet again"/>
+<path d="M1000 166H850" stroke="#ffb66b" stroke-dasharray="7 7" stroke-width="2"/>
+<circle class="ack" cx="850" cy="166" r="5" fill="#ffb66b"/><path d="m842 158 16 16m-16 0 16-16" stroke="#ff8293" stroke-width="4"/>
+<use href="#node" x="665" y="141"/><use href="#node" x="1035" y="141"/>
+<text x="665" y="151" font-size="30" font-weight="bold">B</text><text x="1035" y="151" font-size="30" font-weight="bold">A</text>
+<text x="850" y="198" class="mono" style="fill:#ffc888">RECEIPTS LOST</text>
+<text x="665" y="236" font-size="19">−1 debit</text><text x="1035" y="236" font-size="19">+1 credit</text>
+</g></svg>

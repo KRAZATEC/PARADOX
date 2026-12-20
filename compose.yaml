@@ -1,0 +1,35 @@
+x-node: &node
+  image: paradox-escrow:lab
+  pull_policy: never
+  ports:
+    - "127.0.0.1::8080"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: [/tmp]
+services:
+  nodea:
+    <<: *node
+    command: ["A"]
+    volumes:
+      - storea:/store
+      - ${LAB_DIR:?missing LAB_DIR}/public:/lab:ro
+      - ${LAB_DIR}/keys/A.key:/node.key:ro
+  nodeb:
+    <<: *node
+    command: ["B"]
+    volumes:
+      - storeb:/store
+      - ${LAB_DIR:?missing LAB_DIR}/public:/lab:ro
+      - ${LAB_DIR}/keys/B.key:/node.key:ro
+  nodec:
+    <<: *node
+    command: ["C"]
+    volumes:
+      - storec:/store
+      - ${LAB_DIR:?missing LAB_DIR}/public:/lab:ro
+      - ${LAB_DIR}/keys/C.key:/node.key:ro
+volumes:
+  storea:
+  storeb:
+  storec:

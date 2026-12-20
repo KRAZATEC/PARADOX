@@ -1,0 +1,287 @@
+{
+  "capacity": 12,
+  "weights": {
+    "A": 5,
+    "B": 2,
+    "C": 5
+  },
+  "coordinator": "A",
+  "seeds": [
+    17,
+    42
+  ],
+  "buffers": {
+    "B": 1
+  },
+  "priorities": {
+    "C": 3
+  },
+  "heal_at": 15,
+  "horizon": 45,
+  "choices": {
+    "a3": [
+      1,
+      2
+    ],
+    "c3": [
+      2,
+      3
+    ]
+  },
+  "actions": [
+    {
+      "at": 0,
+      "op": "link",
+      "node": "A",
+      "peer": "B",
+      "link": {
+        "enabled": false
+      }
+    },
+    {
+      "at": 0,
+      "op": "link",
+      "node": "B",
+      "peer": "A",
+      "link": {
+        "enabled": false
+      }
+    },
+    {
+      "at": 0,
+      "op": "link",
+      "node": "B",
+      "peer": "C",
+      "link": {
+        "enabled": false
+      }
+    },
+    {
+      "at": 0,
+      "op": "link",
+      "node": "C",
+      "peer": "B",
+      "link": {
+        "enabled": false
+      }
+    },
+    {
+      "at": 0,
+      "op": "link",
+      "node": "A",
+      "peer": "C",
+      "link": {
+        "enabled": false
+      }
+    },
+    {
+      "at": 0,
+      "op": "link",
+      "node": "C",
+      "peer": "A",
+      "link": {
+        "enabled": false
+      }
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "A",
+      "key": "a1",
+      "amount": 4
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "C",
+      "key": "c1",
+      "amount": 4
+    },
+    {
+      "at": 2,
+      "op": "round"
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "A",
+      "peer": "B",
+      "link": {
+        "drop": [
+          "receipt"
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "B",
+      "peer": "A",
+      "link": {
+        "duplicate": 1
+      }
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "B",
+      "peer": "C",
+      "link": {
+        "duplicate": 1
+      }
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "C",
+      "peer": "B",
+      "link": {
+        "drop": [
+          "receipt"
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "A",
+      "peer": "C",
+      "link": {
+        "drop": [
+          "receipt"
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "C",
+      "peer": "A",
+      "link": {
+        "drop": [
+          "receipt"
+        ]
+      }
+    },
+    {
+      "at": 4,
+      "op": "reserve",
+      "node": "A",
+      "key": "a2",
+      "amount": 4
+    },
+    {
+      "at": 4,
+      "op": "reserve",
+      "node": "C",
+      "key": "c2",
+      "amount": 3
+    },
+    {
+      "at": 5,
+      "op": "advertise"
+    },
+    {
+      "at": 7,
+      "op": "rebalance",
+      "node": "B",
+      "key": "d1"
+    },
+    {
+      "at": 8,
+      "op": "round"
+    },
+    {
+      "at": 11,
+      "op": "reserve",
+      "node": "A",
+      "key": "a3"
+    },
+    {
+      "at": 11,
+      "op": "reserve",
+      "node": "C",
+      "key": "c3"
+    },
+    {
+      "at": 12,
+      "op": "crash",
+      "node": "B"
+    },
+    {
+      "at": 13,
+      "op": "reserve",
+      "node": "B",
+      "key": "offline"
+    },
+    {
+      "at": 15,
+      "op": "restart",
+      "node": "B"
+    },
+    {
+      "at": 15,
+      "op": "link",
+      "node": "A",
+      "peer": "B",
+      "link": {}
+    },
+    {
+      "at": 15,
+      "op": "link",
+      "node": "B",
+      "peer": "A",
+      "link": {}
+    },
+    {
+      "at": 15,
+      "op": "link",
+      "node": "B",
+      "peer": "C",
+      "link": {}
+    },
+    {
+      "at": 15,
+      "op": "link",
+      "node": "C",
+      "peer": "B",
+      "link": {}
+    },
+    {
+      "at": 15,
+      "op": "link",
+      "node": "A",
+      "peer": "C",
+      "link": {}
+    },
+    {
+      "at": 15,
+      "op": "link",
+      "node": "C",
+      "peer": "A",
+      "link": {}
+    },
+    {
+      "at": 16,
+      "op": "reserve",
+      "node": "B",
+      "key": "b1"
+    },
+    {
+      "at": 19,
+      "op": "round"
+    },
+    {
+      "at": 26,
+      "op": "round"
+    },
+    {
+      "at": 33,
+      "op": "round"
+    },
+    {
+      "at": 40,
+      "op": "round"
+    }
+  ]
+}

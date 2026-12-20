@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/**
+!integration/
+!integration/*.py
+!pyproject.toml
+!uv.lock
+!LICENSE
+**/__pycache__/
+**/*.key
+**/*.pem
+**/*.sqlite*

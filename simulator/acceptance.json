@@ -1,0 +1,199 @@
+{
+  "seed": 614,
+  "grants": {
+    "A": 4,
+    "B": 4,
+    "C": 4
+  },
+  "connected": false,
+  "actions": [
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "A",
+      "key": "r0"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "A",
+      "key": "r1"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "A",
+      "key": "r2"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "A",
+      "key": "r3"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "A",
+      "key": "r4"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "B",
+      "key": "r0"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "B",
+      "key": "r1"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "B",
+      "key": "r2"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "C",
+      "key": "r0"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "C",
+      "key": "r1"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "C",
+      "key": "r2"
+    },
+    {
+      "at": 1,
+      "op": "reserve",
+      "node": "C",
+      "key": "r3"
+    },
+    {
+      "at": 2,
+      "op": "round"
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "A",
+      "peer": "B",
+      "link": {
+        "drop": [
+          "receipt"
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "A",
+      "peer": "C",
+      "link": {}
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "B",
+      "peer": "A",
+      "link": {
+        "duplicate": 1
+      }
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "B",
+      "peer": "C",
+      "link": {}
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "C",
+      "peer": "A",
+      "link": {}
+    },
+    {
+      "at": 3,
+      "op": "link",
+      "node": "C",
+      "peer": "B",
+      "link": {}
+    },
+    {
+      "at": 4,
+      "op": "prepare",
+      "node": "B",
+      "peer": "A",
+      "key": "spare"
+    },
+    {
+      "at": 5,
+      "op": "round",
+      "node": "B"
+    },
+    {
+      "at": 7,
+      "op": "reserve",
+      "node": "B",
+      "key": "reuse"
+    },
+    {
+      "at": 11,
+      "op": "crash",
+      "node": "A"
+    },
+    {
+      "at": 11,
+      "op": "crash",
+      "node": "B"
+    },
+    {
+      "at": 12,
+      "op": "restart",
+      "node": "A"
+    },
+    {
+      "at": 12,
+      "op": "restart",
+      "node": "B"
+    },
+    {
+      "at": 13,
+      "op": "link",
+      "node": "A",
+      "peer": "B",
+      "link": {}
+    },
+    {
+      "at": 13,
+      "op": "link",
+      "node": "B",
+      "peer": "A",
+      "link": {}
+    },
+    {
+      "at": 14,
+      "op": "round"
+    },
+    {
+      "at": 21,
+      "op": "round"
+    },
+    {
+      "at": 28,
+      "op": "round"
+    }
+  ]
+}
