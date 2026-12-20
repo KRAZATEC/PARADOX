@@ -73,6 +73,8 @@ Use the [local setup](../README.md#local-control-center) to run an isolated expe
 
 ## Docker crash experiment
 
+On POSIX hosts, the disposable harness keeps the project and key directories owner-only. It grants group read on each temporary key and supplies its numeric group to the containers. Each service receives just its own key as a read-only file mount. This lets the capability-free processes read their key on Linux. Standalone CLI keys remain owner-only.
+
 Use the [root commands](../README.md#phase-10-crash-and-recovery) with a local Linux Docker engine and Compose. The generated lab directory must be accessible to the daemon. Each run provisions a new random project, three Ed25519 identities and a temporary operator token. The digest-pinned image installs the locked production environment. Only backend and integration source, package metadata and the lockfile enter the build. Never add live keys to the image.
 
 Each service runs one Uvicorn process on port 8080, exposed only on a dynamically assigned loopback port. The harness discovers ports again after restart. The containers share the read-only public manifest, lab token and phase file. Each sees only its own private key and SQLite volume. The harness switches peer traffic between isolation, certificate hold with synchronization enabled, duplicate delivery with lost receipts and normal delivery. These are application transport faults. Both SIGKILL exits are real. No Docker socket is mounted in a service.

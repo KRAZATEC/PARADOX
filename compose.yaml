@@ -5,6 +5,7 @@ x-node: &node
     - "127.0.0.1::8080"
   read_only: true
   cap_drop: [ALL]
+  group_add: ["${LAB_MOUNT_GID:-0}"]
   security_opt: ["no-new-privileges:true"]
   tmpfs: [/tmp]
 services:

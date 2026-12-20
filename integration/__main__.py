@@ -37,8 +37,15 @@ class Cluster:
     def __init__(self) -> None:
         self.project = "paradox" + secrets.token_hex(6)
         self.folder = ROOT / "data" / self.project
+        self.folder.mkdir(mode=0o700, parents=True)
         keys = self.folder / "keys"
         provision_demo(keys)
+        # A capability-free container cannot read a runner-owned 0600 bind mount.
+        # Both enclosing directories stay owner-only on the host.
+        self.mount_group = str((keys / "A.key").stat().st_gid)
+        if os.name == "posix":
+            for name in "ABC":
+                (keys / f"{name}.key").chmod(0o640)
         self.public = self.folder / "public"
         self.public.mkdir()
         (keys / "genesis.json").replace(self.public / "genesis.json")
@@ -54,7 +61,11 @@ class Cluster:
     def compose(self, *args: str) -> str:
         return subprocess.run(
             ["docker", "compose", "-p", self.project, "-f", "compose.yaml", *args],
-            env={**os.environ, "LAB_DIR": self.folder.as_posix()},
+            env={
+                **os.environ,
+                "LAB_DIR": self.folder.as_posix(),
+                "LAB_MOUNT_GID": self.mount_group,
+            },
             cwd=ROOT,
             check=True,
             stdout=subprocess.PIPE,
@@ -200,6 +211,9 @@ def main() -> None:
     cluster = Cluster()
     try:
         cluster.exercise()
+    except Exception:
+        print(cluster.compose("logs", "--tail", "15"), flush=True)
+        raise
     finally:
         cluster.client.close()
         cluster.compose("down", "--volumes")
